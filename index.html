@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relojería Elegante - Los Mejores Relojes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-2xl text-gray-800 mr-2"></i>
+                    <h1 class="text-xl font-bold text-gray-800">Relojería la Merch</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-gray-900 font-medium">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-gray-900 font-medium">Productos</a>
+                    <a href="#sobre-nosotros" class="text-gray-700 hover:text-gray-900 font-medium">Sobre Nosotros</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-gray-900 font-medium">Contacto</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative p-2 text-gray-700 hover:text-gray-900">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center cart-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">Tiempo de Elegancia</h2>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300">Descubre nuestra colección exclusiva de relojes de lujo</p>
+            <button onclick="scrollToProducts()" class="bg-white text-gray-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                Ver Colección
+            </button>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section id="productos" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Nuestra Colección</h2>
+            
+            <!-- Filtros -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="filterProducts('todos')" class="filter-btn bg-gray-800 text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-700 transition duration-300">
+                    Todos
+                </button>
+                <button onclick="filterProducts('lujo')" class="filter-btn bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition duration-300">
+                    Lujo
+                </button>
+                <button onclick="filterProducts('deportivo')" class="filter-btn bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition duration-300">
+                    Deportivo
+                </button>
+                <button onclick="filterProducts('clasico')" class="filter-btn bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition duration-300">
+                    Clásico
+                </button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="sobre-nosotros" class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Más de 50 Años de Tradición</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        En Relojería Elegante, nos especializamos en ofrecer los mejores relojes del mundo. 
+                        Nuestra pasión por la precisión y el diseño nos ha convertido en la tienda de confianza 
+                        para los amantes de la relojería.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-800">50+</div>
+                            <div class="text-gray-600">Años de Experiencia</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-800">10,000+</div>
+                            <div class="text-gray-600">Clientes Satisfechos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="img/tienda.jpg" alt="Nuestra tienda" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Contáctanos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <i class="fas fa-map-marker-alt text-3xl text-gray-800 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Dirección</h3>
+                    <p class="text-gray-600">Av Libertador. Principal 123<br>Santa Marta, Colombia</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-phone text-3xl text-gray-800 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Teléfono</h3>
+                    <p class="text-gray-600">+57 234 567 8900</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-envelope text-3xl text-gray-800 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Email</h3>
+                    <p class="text-gray-600">info@lamerch.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 Relojería La Merch. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cart-modal" class="modal">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Carrito de Compras</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4 mb-6">
+                <!-- Los items del carrito se mostrarán aquí -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-semibold">Total:</span>
+                    <span id="cart-total" class="font-bold text-xl">$0</span>
+                </div>
+                <button class="w-full bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-700 transition duration-300">
+                    Proceder al Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
